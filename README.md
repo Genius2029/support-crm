@@ -1,5 +1,7 @@
 # Support CRM
 
+[한국어](README.ko.md)
+
 A customer support system: clients write to a Telegram bot, managers answer from a real-time web panel.
 
 ![CI](https://github.com/Genius2029/support-crm/actions/workflows/ci.yml/badge.svg)
