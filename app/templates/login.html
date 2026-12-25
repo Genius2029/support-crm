@@ -1,19 +1,28 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support CRM — Login</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0815">
+    <title>Log in to Support CRM</title>
+    <link rel="preload" href="/static/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-    <h1>Support CRM</h1>
-    <form id="loginForm">
-        <input type="email" id="emailInput" placeholder="Email" required>
-        <input type="password" id="passwordInput" placeholder="Password" required>
-        <button type="submit">Login</button>
-    </form>
-    <script src="/static/login.js"></script>
+<body class="login">
+    <main>
+        <h1 translate="no">Support CRM</h1>
+        <p>Log in to see who is waiting for an answer.</p>
+        <form id="loginForm">
+            <label for="emailInput">Email</label>
+            <input type="email" id="emailInput" name="email" autocomplete="username" spellcheck="false" required>
+            <label for="passwordInput">Password</label>
+            <input type="password" id="passwordInput" name="password" autocomplete="current-password" required>
+            <p id="loginError" class="error" role="alert"></p>
+            <button type="submit" class="primary">Log in</button>
+        </form>
+        <p class="hint">No account yet? Ask your admin to add you.</p>
+    </main>
+    <script type="module" src="/static/login.js"></script>
 </body>
 </html>
