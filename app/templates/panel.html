@@ -1,42 +1,67 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0815">
     <title>Support CRM</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="/static/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/static/style.css">
 </head>
-<body>
-    <header class="topbar">
-        <h1>Support CRM</h1>
-        <button id="logoutButton" class="ghost">Logout</button>
+<body class="panel">
+    <a class="skip" href="#talk">Skip to the conversation</a>
+
+    <header class="bar">
+        <h1 translate="no">Support CRM</h1>
+        <p id="connection" role="status">Connecting…</p>
+        <p id="managerName"></p>
+        <button id="logoutButton" type="button" class="quiet">Log out</button>
     </header>
 
-    <div class="panel-container">
-        <aside class="tickets-panel">
-            <h2>Tickets</h2>
-            <select id="statusFilter">
-                <option value="open">Open</option>
-                <option value="closed">Closed</option>
-                <option value="">All</option>
-            </select>
-            <div id="ticketsList"></div>
-        </aside>
-
-        <section class="chat-panel">
-            <div class="chat-header">
-                <h2 id="chatTitle">Select a ticket</h2>
-                <button id="closeTicketButton" class="ghost hidden">Close ticket</button>
+    <main id="desk">
+        <section class="queue" aria-labelledby="queueTitle">
+            <h2 id="queueTitle">Loading tickets…</h2>
+            <button id="longestWait" type="button" class="link" hidden></button>
+            <div class="tabs" role="group" aria-label="Show tickets">
+                <button type="button" data-view="open" aria-pressed="true">Open <span></span></button>
+                <button type="button" data-view="closed" aria-pressed="false">Closed <span></span></button>
             </div>
-            <div id="messagesBox"></div>
-            <form id="replyForm" class="hidden">
-                <input type="text" id="replyInput" placeholder="Type your reply..." autocomplete="off">
-                <button type="submit">Send</button>
+            <ul id="ticketsList"></ul>
+            <p id="queueEmpty" class="empty" hidden></p>
+        </section>
+
+        <section id="talk" class="talk" aria-labelledby="chatTitle" tabindex="-1">
+            <header>
+                <button id="backButton" type="button" class="quiet">Back</button>
+                <div>
+                    <h2 id="chatTitle">Pick a ticket</h2>
+                    <p id="chatMeta">Choose a customer on the left to read the conversation and reply.</p>
+                </div>
+                <div id="closeBox" hidden>
+                    <button id="closeTicketButton" type="button" class="quiet">Close ticket</button>
+                    <button id="keepOpenButton" type="button" class="quiet" hidden>Keep open</button>
+                    <button id="confirmCloseButton" type="button" class="solid" hidden>Yes, close it</button>
+                </div>
+            </header>
+            <ol id="messagesBox" aria-live="polite" tabindex="0" aria-label="Messages"></ol>
+            <form id="replyForm" hidden>
+                <p id="replyError" class="error" role="alert"></p>
+                <label class="hidden-text" for="replyInput">Your reply</label>
+                <textarea id="replyInput" name="reply" rows="1" autocomplete="off" placeholder="Write a reply…"></textarea>
+                <button type="submit" class="primary">Send</button>
             </form>
         </section>
-    </div>
 
-    <script src="/static/panel.js"></script>
+        <aside id="customer" class="customer" aria-labelledby="customerTitle" hidden>
+            <h2 id="customerTitle"></h2>
+            <dl id="customerFacts"></dl>
+            <h3 id="historyTitle"></h3>
+            <ul id="customerHistory"></ul>
+        </aside>
+    </main>
+
+    <script type="module" src="/static/panel.js"></script>
 </body>
 </html>

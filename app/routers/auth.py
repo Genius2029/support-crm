@@ -34,3 +34,8 @@ async def login_manager(data: ManagerLogin, session: AsyncSession = Depends(get_
 
     token = create_access_token(manager_id=manager[0].id)
     return {"access_token": token, "token_type": "bearer"}
+
+
+@router.get("/me", response_model=ManagerRead)
+async def current_manager(manager: Manager = Depends(get_current_manager)):
+    return manager
